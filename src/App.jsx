@@ -10,11 +10,15 @@ function App() {
 
   return (
     <>
-      <h1>Todo-List</h1>
-      <hr />
-      <TodoList todoList={todoList} setTodoList={setTodoList} />
-      <hr />
-      <TodoInput todoList={todoList} setTodoList={setTodoList} />
+      <header className="Todo-header">
+        <h1>Todo-List</h1>
+      </header>
+      <main className="Todo-main">
+        <hr />
+        <TodoList todoList={todoList} setTodoList={setTodoList} />
+        <hr />
+        <TodoInput todoList={todoList} setTodoList={setTodoList} />
+      </main>
     </>
   );
 }
@@ -77,7 +81,7 @@ function Todo({ todo, setTodoList }) {
           );
           setInputValue("");
         }}
-        className="modify-btn"
+        className="update-btn"
       >
         수정
       </button>
@@ -87,7 +91,7 @@ function Todo({ todo, setTodoList }) {
             return prev.filter((el) => el.id !== todo.id);
           });
         }}
-        className="remove-btn"
+        className="delete-btn"
       >
         삭제
       </button>
