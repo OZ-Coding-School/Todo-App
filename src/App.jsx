@@ -55,15 +55,18 @@ function TodoList({ todoList, setTodoList }) {
 
 function Todo({ todo, setTodoList }) {
   const [inputValue, setInputValue] = useState("");
+  const [isHidden, setIsHidden] = useState(true);
   return (
     <li>
       {todo.content}
       <input
+        className={isHidden ? "hidden" : null}
         value={inputValue}
         onChange={(event) => setInputValue(event.target.value)}
       />
       <button
         onClick={() => {
+          setIsHidden((prev) => !prev);
           if (inputValue === "") return;
           setTodoList((prev) =>
             prev.map((el) =>
