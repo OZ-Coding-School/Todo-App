@@ -10,6 +10,8 @@ function App() {
 
   return (
     <>
+      <h1>Todo-List</h1>
+      <hr />
       <TodoList todoList={todoList} setTodoList={setTodoList} />
       <hr />
       <TodoInput todoList={todoList} setTodoList={setTodoList} />
@@ -28,6 +30,7 @@ function TodoInput({ todoList, setTodoList }) {
       />
       <button
         onClick={() => {
+          if (inputValue === "") return;
           const newTodo = { id: Number(new Date()), content: inputValue };
           const newTodoList = [...todoList, newTodo];
           setTodoList(newTodoList);
@@ -61,11 +64,13 @@ function Todo({ todo, setTodoList }) {
       />
       <button
         onClick={() => {
+          if (inputValue === "") return;
           setTodoList((prev) =>
             prev.map((el) =>
               el.id === todo.id ? { ...el, content: inputValue } : el
             )
           );
+          setInputValue("");
         }}
       >
         수정
