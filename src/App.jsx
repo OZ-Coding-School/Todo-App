@@ -36,6 +36,7 @@ function TodoInput({ todoList, setTodoList }) {
           setTodoList(newTodoList);
           setInputValue("");
         }}
+        className="create-btn"
       >
         추가하기
       </button>
@@ -56,9 +57,10 @@ function TodoList({ todoList, setTodoList }) {
 function Todo({ todo, setTodoList }) {
   const [inputValue, setInputValue] = useState("");
   const [isHidden, setIsHidden] = useState(true);
+  const [isCompleted, setIsCompleted] = useState(false);
   return (
     <li>
-      {todo.content}
+      <span className={isCompleted ? "completed" : null}>{todo.content}</span>
       <input
         className={isHidden ? "hidden" : null}
         value={inputValue}
@@ -75,6 +77,7 @@ function Todo({ todo, setTodoList }) {
           );
           setInputValue("");
         }}
+        className="modify-btn"
       >
         수정
       </button>
@@ -84,8 +87,15 @@ function Todo({ todo, setTodoList }) {
             return prev.filter((el) => el.id !== todo.id);
           });
         }}
+        className="remove-btn"
       >
         삭제
+      </button>
+      <button
+        onClick={() => setIsCompleted((prev) => !prev)}
+        className="complete-btn"
+      >
+        완료
       </button>
     </li>
   );
